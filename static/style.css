@@ -1,0 +1,4 @@
+:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:1rem}
+header,nav{display:flex;gap:1rem;align-items:center;justify-content:space-between}label{display:block;margin:.4rem 0}
+.chip{border:1px solid;border-radius:1rem;padding:.2rem .8rem;margin-right:.4rem}table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #8886;padding:.4rem;text-align:left}.msg{border-left:4px solid #48f;padding-left:.6rem}fieldset{margin-bottom:1rem}

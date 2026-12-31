@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Prove it, don't just claim it</h1>
+<p>Take a quiz: {% for s in quizzes %}<a class="chip" href="{{ url_for('quiz', skill=s) }}">{{ s }}</a>{% endfor %}</p>
+<h2>Verified people</h2>
+<p>Filter: <a href="/">All</a> {% for s in quizzes %}<a href="{{ url_for('home', skill=s) }}">{{ s }}</a> {% endfor %}</p>
+<table><tr><th>User</th><th>Skill</th><th>Best score</th></tr>
+{% for r in rows %}<tr><td>{{ r.username }}</td><td>{{ r.skill }}</td><td>{{ r.score }}/5</td></tr>
+{% else %}<tr><td colspan="3">No verified users yet.</td></tr>{% endfor %}</table>{% endblock %}

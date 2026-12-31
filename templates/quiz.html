@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ skill }} quiz</h1><p>You have {{ limit // 60 }} minutes. Pass with 4 of 5.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% for q in questions %}{% set n = loop.index0 %}<fieldset><legend>{{ q.text }}</legend>
+{% for o in q.options %}<label><input type="radio" name="q{{ n }}" value="{{ loop.index0 }}" required> {{ o }}</label>{% endfor %}</fieldset>{% endfor %}
+<button>Submit</button></form>{% endblock %}

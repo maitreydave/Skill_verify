@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillVerify</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<header><a href="/"><b>SkillVerify</b></a>
+<nav>{% if session.user %}{{ session.user }}
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Log out</button></form>
+{% else %}<a href="/login">Login</a> <a href="/register">Register</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></html>
